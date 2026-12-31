@@ -1,12 +1,24 @@
-:root { color-scheme: light dark; --bg:#f5f8fb; --text:#132238; --accent:#1457c8; }
-@media (prefers-color-scheme: dark) {
-  :root { --bg:#0f1b2d; --text:#e8eef7; --accent:#8ab6ff; }
-}
-body { margin:0 auto; max-width:52rem; padding:1.5rem; background:var(--bg); color:var(--text); font:1.05rem/1.6 system-ui, sans-serif; }
-nav { display:flex; gap:1.5rem; align-items:flex-start; border-bottom:4px solid var(--accent); padding-bottom:.5rem; }
+/* Theme: "night grid". Change the colors here to restyle every page */
+:root { color-scheme: dark; --bg:#0b1426; --text:#e8eef7; --accent:#ffd43b; --spark:#4dd4ff; }
+
+/* The whole page: centered, navy, with a faint grid pattern */
+body { margin:0 auto; max-width:52rem; padding:1.5rem; color:var(--text); font:1.05rem/1.6 system-ui, sans-serif;
+  background:var(--bg) linear-gradient(rgba(77,212,255,.06) 1px, transparent 1px) 0 0/40px 40px; }
+
+/* Top menu, underlined by a glowing "power line" */
+nav { display:flex; gap:1.5rem; align-items:flex-start; padding-bottom:.6rem;
+  border-bottom:3px solid var(--accent); box-shadow:0 6px 10px -6px var(--accent); }
 a, summary { color:var(--accent); cursor:pointer; }
+a:hover, summary:hover { color:var(--spark); }
+
+/* The Field Notes dropdown */
 details { position:relative; }
-details div { position:absolute; white-space:nowrap; background:var(--bg); border:1px solid var(--accent); padding:.4rem .8rem; }
+details div { position:absolute; z-index:1; white-space:nowrap; background:var(--bg); border:1px solid var(--accent); padding:.4rem .8rem; }
 details a { display:block; }
+
+/* Headings, with a lightning bolt before the main one */
 h1 { font-size:2.2rem; line-height:1.2; }
-iframe { width:100%; height:480px; border:0; background:#fff; }
+h1::before { content:"⚡ "; }
+
+/* The box that holds each chart */
+iframe { width:100%; height:480px; border:2px solid var(--spark); border-radius:8px; background:#fff; }
